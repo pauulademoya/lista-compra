@@ -1,7 +1,7 @@
 // Service worker mínimo: guarda el "envoltorio" (página, icono, manifiesto)
 // para que la app abra al instante. La lista en sí siempre se carga en vivo
 // desde Streamlit, así que nunca se ve una versión antigua.
-const CACHE = "compra-v3";
+const CACHE = "compra-v2";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

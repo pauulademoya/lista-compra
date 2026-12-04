@@ -156,9 +156,9 @@ if "editando" not in st.session_state:
     st.session_state["editando"] = None  # índice del elemento en edición
 
 # ---------- Estilo ----------
-# Estética iOS: fondo blanco, tarjetas con borde fino, azul del sistema
-# (#007AFF) como color principal y tonos suaves para los botones secundarios.
-# El tema base está en .streamlit/config.toml; aquí va lo que no cubre.
+# Colores de "A Dictionary of Color Combinations" de Sanzo Wada (combinación
+# n.º 250 y tonos claros del libro) y tipografía/medidas de iOS. El tema base
+# está en .streamlit/config.toml; aquí va lo que el tema no cubre.
 CARRITO_SVG = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' "
     "stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E"
@@ -169,197 +169,209 @@ st.html(
     """
 <style>
 :root {
-    --azul: #007aff;
-    --azul-suave: #e8f1ff;
-    --rojo: #ff3b30;
-    --rojo-suave: #ffe9e7;
-    --texto: #1c1c1e;
+    /* Sanzo Wada, combinación 250 */
+    --sea-green: #00b49b;
+    --peach-red: #f15a30;
+    --pyrite-yellow: #cab356;
+    --nile-blue: #bce4e5;
+    /* Otros colores del libro */
+    --porcelain-green: #00908a;
+    --peacock-blue: #00939b;
+    --antwarp-blue: #007190;
+    --naples-yellow: #fbe6a0;
+    --raw-sienna: #bb7125;
+    --hermosa-pink: #f9c1ce;
+    --carmine: #cc1236;
+    --turquoise-green: #b5decc;
+    /* Grises de iOS */
+    --sep: rgba(60, 60, 67, .14);
     --gris: #8e8e93;
     --gris2: #6d6d72;
-    --borde: #e5e5ea;
     --relleno: #f2f2f7;
-    --sep: rgba(60, 60, 67, .12);
+    --sombra: 0 1px 2px rgba(0, 0, 0, .04), 0 6px 20px rgba(0, 0, 0, .05);
 }
 
 #MainMenu, footer, header[data-testid="stHeader"] { display: none !important; }
 .block-container { max-width: 640px; }
 [data-testid="stMainBlockContainer"] {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 1.2rem) !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1rem) !important;
 }
-.stApp { -webkit-font-smoothing: antialiased; }
+.stApp { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
 
-/* ---- Cabecera: título grande + progreso ---- */
+/* ---- Cabecera ---- */
+.cabecera {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 1.35rem 1.35rem 1.25rem;
+    background: linear-gradient(135deg, var(--sea-green) 0%, var(--peacock-blue) 100%);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 147, 155, .28);
+}
+.cabecera::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: var(--nile-blue);
+    opacity: .28;
+}
+.cabecera::before {
+    content: "";
+    position: absolute;
+    right: 46px; bottom: -34px;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: var(--pyrite-yellow);
+    opacity: .55;
+}
+.cabecera .fila { display: flex; align-items: center; gap: .9rem; position: relative; z-index: 1; }
+.cabecera .logo {
+    flex: none;
+    width: 3.25rem; height: 3.25rem;
+    display: grid; place-items: center;
+    border-radius: 14px;   /* esquinas de icono de app */
+    background: var(--naples-yellow);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+}
+/* Carrito de trazo redondeado, como los SF Symbols */
+.icono-carrito {
+    display: block;
+    width: 1.85rem; height: 1.85rem;
+    background: var(--peach-red);
+    -webkit-mask: url("__CARRITO__") center / contain no-repeat;
+    mask: url("__CARRITO__") center / contain no-repeat;
+}
 .cabecera h1 {
-    color: var(--texto) !important;
-    font-size: 34px !important;          /* Large Title de iOS */
+    color: #fff !important;
+    font-size: 28px !important;      /* Title 1 de iOS */
     font-weight: 700 !important;
-    letter-spacing: -.02em;
-    line-height: 1.12;
+    letter-spacing: -.015em;
+    line-height: 1.1;
     margin: 0 !important;
     padding: 0 !important;
 }
-.cabecera p { margin: .1rem 0 0; font-size: 17px; color: var(--gris2); }
-.progreso { display: flex; align-items: center; gap: .9rem; margin-top: .9rem; }
-.progreso .pista {
-    flex: 1;
-    height: 6px;
-    border-radius: 999px;
-    background: var(--borde);
-    overflow: hidden;
-}
-.progreso .relleno {
-    height: 100%;
-    border-radius: 999px;
-    background: var(--azul);
-    transition: width .35s ease;
-}
-.progreso span { font-size: 15px; color: var(--gris2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-/* ---- Tarjetas con borde fino ---- */
-.st-key-anadir, .st-key-lista {
-    background: #fff;
-    border: 1px solid var(--borde);
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .03);
-}
+.cabecera p { margin: .15rem 0 0; font-size: 15px; opacity: .92; font-weight: 400; }
 
 /* ---- Tarjeta para añadir ---- */
-.st-key-anadir { padding: .55rem .7rem .7rem; gap: .45rem !important; }
-.st-key-anadir .stTextInput input {
-    font-size: 17px !important;            /* >=16px: iOS no hace zoom */
-    background: transparent !important;
-    padding-left: .2rem;
+.st-key-anadir {
+    background: #fff;
+    border-radius: 16px;
+    padding: .45rem .5rem .6rem .5rem;
+    box-shadow: var(--sombra);
+    gap: .4rem !important;
 }
+.st-key-anadir input { font-size: 17px !important; }   /* >=16px: iOS no hace zoom */
 .st-key-anadir input::placeholder { color: var(--gris); }
-.st-key-anadir [data-testid="stTextInputRootElement"] {
-    background: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
+.st-key-anadir .stTextInput input { padding-left: .55rem; }
+.st-key-anadir_cantidad .stNumberInput input,
+.st-key-anadir_cantidad [data-baseweb="select"] > div,
+.st-key-anadir_cantidad [data-testid="stNumberInputContainer"] {
+    background: var(--relleno) !important;
 }
-.st-key-anadir_cantidad [data-testid="stNumberInputContainer"],
-.st-key-anadir_cantidad .stSelectbox {
-    background: #fff !important;
-    border: 1px solid var(--borde) !important;
-    border-radius: 12px !important;
-}
-.st-key-anadir_cantidad .stSelectbox * {
-    background-color: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-}
-.st-key-anadir_cantidad input { font-size: 17px !important; background: transparent !important; }
-.st-key-anadir_cantidad .stNumberInput { flex: 1 1 0; }
-.st-key-anadir_cantidad .stSelectbox { flex: 1 1 0; }
+.st-key-anadir button[kind="primary"],
 .st-key-anadir [data-testid="stBaseButton-primaryFormSubmit"] {
-    width: 2.9rem; height: 2.9rem; min-height: 2.9rem;
-    padding: 0 !important;
-    border-radius: 50% !important;
-    background: var(--azul) !important;
+    background: var(--peach-red) !important;
     border: none !important;
 }
-.st-key-anadir [data-testid="stBaseButton-primaryFormSubmit"] [data-testid="stIconMaterial"] { font-size: 24px; }
 
-/* ---- Lista ---- */
+/* ---- Lista agrupada ---- */
 .titulo-seccion {
-    font-size: 13px; font-weight: 500; letter-spacing: .03em;
+    font-size: 13px; font-weight: 400; letter-spacing: .02em;   /* Footnote de iOS */
     text-transform: uppercase; color: var(--gris2);
-    margin: .5rem 0 -.35rem .9rem;
+    margin: .4rem 0 -.3rem 1rem;
 }
-.st-key-lista { padding-left: 1rem; overflow: hidden; }
+.st-key-lista {
+    background: #fff;
+    border-radius: 18px;
+    padding-left: 1rem;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
 .st-key-lista > [data-testid="stLayoutWrapper"] { border-bottom: .5px solid var(--sep); }
 .st-key-lista > [data-testid="stLayoutWrapper"]:last-child { border-bottom: none; }
 .st-key-lista [class*="st-key-fila_"] {
-    min-height: 3.2rem;
-    padding: .15rem .6rem .15rem 0;
-    gap: .45rem !important;
+    min-height: 3.3rem;
+    padding: .2rem .4rem .2rem 0;
+    gap: .3rem !important;
 }
-.st-key-lista .stCheckbox label { padding: .5rem 0; align-items: center; gap: .6rem; }
+.st-key-lista .stCheckbox label { padding: .5rem 0; align-items: center; gap: .55rem; }
 .st-key-lista .stCheckbox p {
-    font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; color: var(--texto);
-    letter-spacing: -.01em;
+    font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; font-weight: 400;   /* Body de iOS */
+    letter-spacing: -.02em;
 }
-/* Círculo de completar */
+/* Casilla redonda, Sea Green al marcar */
 .st-key-lista .stCheckbox label > span + div {
-    width: 1.45rem !important;
-    height: 1.45rem !important;
+    width: 1.4rem !important;
+    height: 1.4rem !important;
     border-radius: 50% !important;
-    border: 1.5px solid #c7c7cc !important;
+    border-width: 2px !important;
+    border-color: #c7c7cc !important;
     flex-shrink: 0;
 }
 .st-key-lista .stCheckbox label:has(input:checked) > span + div {
-    border-color: var(--azul) !important;
-    background-color: var(--azul) !important;
+    border-color: var(--sea-green) !important;
+    background-color: var(--sea-green) !important;
 }
-/* Pastilla de cantidad */
+/* Cantidad: pastilla Nile Blue */
+.st-key-lista [data-testid="stMarkdownContainer"] span[class*="badge"],
+.st-key-lista .stMarkdown span:has(> span) { white-space: nowrap; }
 .st-key-lista [class*="st-key-fila_"] [data-testid="stMarkdownContainer"] { margin: 0 !important; }
 .st-key-lista [class*="st-key-fila_"] .stMarkdown p {
-    font-size: 13px; font-weight: 600; margin: 0 !important; line-height: 1.2; white-space: nowrap;
+    font-size: 15px; font-weight: 600; margin: 0 !important; line-height: 1.2;
 }
-/* Botones de editar / borrar: círculos suaves */
+
+/* Botones de editar / borrar */
 .st-key-lista button[kind="tertiary"] {
-    width: 2.1rem; height: 2.1rem; min-height: 2.1rem;
-    padding: 0;
+    width: 2.35rem; height: 2.35rem; min-height: 2.35rem;
     border-radius: 50%;
 }
-.st-key-lista button[kind="tertiary"] [data-testid="stIconMaterial"] { font-size: 19px; }
-.st-key-lista [class*="st-key-editar_"] button { background: var(--azul-suave); color: var(--azul); }
-.st-key-lista [class*="st-key-borrar_"] button { background: var(--rojo-suave); color: var(--rojo); }
-.st-key-lista [class*="st-key-guardar_"] button { background: var(--azul); color: #fff; }
-.st-key-lista [class*="st-key-cancelar_"] button { background: var(--relleno); color: var(--gris2); }
-.st-key-lista button[kind="tertiary"]:active { transform: scale(.94); }
+.st-key-lista [class*="st-key-editar_"] button { background: var(--nile-blue); color: var(--antwarp-blue); }
+.st-key-lista [class*="st-key-borrar_"] button { background: var(--hermosa-pink); color: var(--carmine); }
+.st-key-lista [class*="st-key-guardar_"] button { background: var(--turquoise-green); color: var(--porcelain-green); }
+.st-key-lista [class*="st-key-cancelar_"] button { background: rgba(142, 142, 147, .14); color: var(--gris); }
+.st-key-lista button[kind="tertiary"]:hover { filter: brightness(.95); }
 .st-key-lista .stTextInput input,
 .st-key-lista .stNumberInput input,
 .st-key-lista [data-testid="stNumberInputContainer"],
 .st-key-lista [data-baseweb="select"] > div { font-size: 17px !important; background: var(--relleno) !important; }
-.st-key-lista [class*="st-key-fila_"]:has(.stTextInput) { padding: .6rem .6rem .6rem 0; }
+.st-key-lista [class*="st-key-fila_"]:has(.stTextInput) { padding: .6rem .5rem .6rem 0; }
 
 /* ---- Acciones ---- */
 .stButton button, .stLinkButton a, [data-testid="stPopover"] button {
-    min-height: 3.1rem;
-    font-weight: 600;
+    min-height: 3.2rem;
+    font-weight: 600;           /* Headline de iOS: 17 semibold */
     font-size: 17px;
     border: none !important;
-    transition: transform .1s ease, filter .15s ease;
 }
-.stButton button:active, .stLinkButton a:active, [data-testid="stPopover"] button:active { transform: scale(.98); }
 .st-key-whatsapp a {
-    background: var(--azul) !important;
+    background: var(--porcelain-green) !important;
     color: #fff !important;
-    box-shadow: 0 6px 16px rgba(0, 122, 255, .28);
+    box-shadow: 0 8px 20px rgba(0, 144, 138, .3);
 }
-.st-key-whatsapp a:hover { filter: brightness(1.06); }
-.st-key-quitar button {
-    background: #fff !important;
-    border: 1px solid var(--borde) !important;
-    color: var(--texto) !important;
-    font-weight: 500 !important;
-}
-.st-key-quitar button:disabled { color: var(--gris) !important; }
-.st-key-nueva button { background: var(--azul-suave) !important; color: var(--azul) !important; }
-.st-key-confirmar_nueva button { background: var(--rojo) !important; color: #fff !important; }
+.st-key-whatsapp a:hover { background: var(--peacock-blue) !important; }
+.st-key-quitar button { background: var(--naples-yellow) !important; color: var(--raw-sienna) !important; }
+.st-key-quitar button:disabled { background: #fff !important; color: #c7c7cc !important; }
+.st-key-nueva button { background: var(--hermosa-pink) !important; color: var(--carmine) !important; }
+.st-key-confirmar_nueva button { background: var(--peach-red) !important; color: #fff !important; }
 
 /* ---- Estado vacío ---- */
 .vacio {
     text-align: center;
     background: #fff;
-    border: 1px solid var(--borde);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 2.2rem 1rem;
+    box-shadow: var(--sombra);
 }
 .vacio .grande {
     width: 4rem; height: 4rem; margin: 0 auto;
     display: grid; place-items: center;
     border-radius: 50%;
-    background: var(--azul-suave);
+    background: var(--nile-blue);
 }
-.icono-carrito {
-    display: block;
-    width: 2.1rem; height: 2.1rem;
-    background: var(--azul);
-    -webkit-mask: url("__CARRITO__") center / contain no-repeat;
-    mask: url("__CARRITO__") center / contain no-repeat;
-}
-.vacio b { display: block; margin: .8rem 0 .2rem; font-size: 20px; font-weight: 600; color: var(--texto); }
+.vacio .grande .icono-carrito { width: 2.1rem; height: 2.1rem; background: var(--porcelain-green); }
+.vacio b { display: block; margin: .8rem 0 .2rem; font-size: 20px; font-weight: 600; color: #1c1c1e; }
 .vacio span { color: var(--gris); }
 </style>
 """.replace("__CARRITO__", CARRITO_SVG)
@@ -369,23 +381,19 @@ n = len(items)
 marcados = [i for i in range(n) if st.session_state.get(f"sel_{i}")]
 
 # ---------- Cabecera ----------
-pendientes = n - len(marcados)
 if n == 0:
     resumen = "La lista está vacía"
-elif pendientes == 0:
-    resumen = "¡Todo en el carro!"
+elif marcados:
+    resumen = f"{len(marcados)} de {n} ya en el carro"
 else:
-    resumen = f"{pendientes} cosa{'s' if pendientes != 1 else ''} por comprar"
-progreso = (len(marcados) / n * 100) if n else 0
+    resumen = f"{n} cosa{'s' if n != 1 else ''} por comprar"
 
 st.html(
     f"""
 <div class="cabecera">
-  <h1>Lista de la compra</h1>
-  <p>{escape(resumen)}</p>
-  <div class="progreso" role="progressbar" aria-valuemin="0" aria-valuemax="{n}" aria-valuenow="{len(marcados)}">
-    <div class="pista"><div class="relleno" style="width:{progreso:.0f}%"></div></div>
-    <span>{len(marcados)} de {n}</span>
+  <div class="fila">
+    <div class="logo"><span class="icono-carrito"></span></div>
+    <div><h1>Lista de la compra</h1><p>{escape(resumen)}</p></div>
   </div>
 </div>
 """
@@ -394,11 +402,13 @@ st.html(
 # ---------- Añadir elementos ----------
 with st.form("form_anadir", clear_on_submit=True, border=False):
     with st.container(key="anadir"):
-        nuevos = st.text_input(
-            "Añadir artículos",
-            placeholder="¿Qué falta? Leche, pan…",
-            label_visibility="collapsed",
-        )
+        with st.container(horizontal=True, wrap=False, vertical_alignment="center"):
+            nuevos = st.text_input(
+                "Añadir artículos",
+                placeholder="¿Qué falta? Leche, pan…",
+                label_visibility="collapsed",
+            )
+            enviado = st.form_submit_button("", icon=":material/add:", type="primary")
         with st.container(
             key="anadir_cantidad", horizontal=True, wrap=False, vertical_alignment="center"
         ):
@@ -407,7 +417,6 @@ with st.form("form_anadir", clear_on_submit=True, border=False):
                 label_visibility="collapsed",
             )
             unidad = st.selectbox("Unidad", UNIDADES, label_visibility="collapsed")
-            enviado = st.form_submit_button("", icon=":material/add:", type="primary")
     if enviado:
         partes = [p.strip() for p in nuevos.split(",") if p.strip()]
         if partes:
