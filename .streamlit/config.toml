@@ -1,20 +1,29 @@
-# Tema claro fijo, alegre y con colores del sistema de Apple.
+# Tema claro con colores de "A Dictionary of Color Combinations" (Sanzo Wada).
+# Combinación principal n.º 250: Sea Green, Peach Red, Pyrite Yellow, Nile Blue.
+# Los fondos de color (pastillas de los artículos) son tonos claros del libro.
 [theme]
 base = "light"
-font = "-apple-system, BlinkMacSystemFont, Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap, sans-serif"
-headingFontWeights = [800, 700, 600, 600, 600, 600]
-primaryColor = "#1E9E52"
-linkColor = "#007AFF"
+# Tipografía del sistema de Apple (SF Pro); Inter como alternativa parecida.
+font = "-apple-system, BlinkMacSystemFont, Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+primaryColor = "#00908A"          # Light Porcelain Green
+linkColor = "#007190"             # Antwarp Blue
 backgroundColor = "#F2F2F7"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#1C1C1E"
 borderColor = "#E5E5EA"
-redColor = "#FF3B30"
-orangeColor = "#FF9500"
-yellowColor = "#FFCC00"
-greenColor = "#34C759"
-blueColor = "#007AFF"
-violetColor = "#AF52DE"
+redColor = "#F15A30"              # Peach Red
+orangeColor = "#BB7125"           # Raw Sienna
+yellowColor = "#CAB356"           # Pyrite Yellow
+greenColor = "#00B49B"            # Sea Green
+blueColor = "#007190"             # Antwarp Blue
+violetColor = "#6450A1"           # Blue Violet
+redBackgroundColor = "#F9C1CE"    # Hermosa Pink
+orangeBackgroundColor = "#FDD4BD" # Seashell Pink
+yellowBackgroundColor = "#FBE6A0" # Naples Yellow
+greenBackgroundColor = "#B5DECC"  # Turquoise Green
+blueBackgroundColor = "#BCE4E5"   # Nile Blue
+violetBackgroundColor = "#B5B1D8" # Grayish Lavender
 baseRadius = "12px"
 buttonRadius = "full"
 showWidgetBorder = false
