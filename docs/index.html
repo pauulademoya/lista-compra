@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Envoltorio instalable (PWA) de la app de Streamlit. Se publica con
+     GitHub Pages desde la carpeta docs/ y carga la app a pantalla completa. -->
+<title>Lista de la compra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lista de la compra compartida">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Compra">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root { color-scheme: light dark; --fondo: #F2F2F7; --gris: #8E8E93; }
+  @media (prefers-color-scheme: dark) { :root { --fondo: #000000; --gris: #8D8D93; } }
+  html, body { margin: 0; height: 100%; background: var(--fondo); overflow: hidden; }
+  body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #carga {
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px; color: var(--gris);
+    transition: opacity .3s ease;
+  }
+  #carga img { width: 84px; height: 84px; border-radius: 19px; }
+  #carga.oculta { opacity: 0; pointer-events: none; }
+  /* +40px: deja fuera de la pantalla la barra "Built with Streamlit" que
+     Streamlit Cloud añade abajo, para que se vea como una app nativa. */
+  iframe { position: fixed; top: 0; left: 0; width: 100%; height: calc(100% + 40px); border: 0; background: transparent; }
+</style>
+</head>
+<body>
+<div id="carga" aria-live="polite">
+  <img src="icon-192.png" alt="">
+  <span id="msg">Cargando…</span>
+</div>
+<iframe id="app" title="Lista de la compra"
+        src="https://lista-compra-demoyaromero.streamlit.app/?embed=true"
+        allow="clipboard-write; web-share"></iframe>
+<script>
+  const carga = document.getElementById("carga");
+  document.getElementById("app").addEventListener("load", () => carga.classList.add("oculta"));
+  // Si la app estaba dormida tarda más: avisamos para que no parezca colgada.
+  setTimeout(() => { document.getElementById("msg").textContent = "Despertando la app… puede tardar un minuto"; }, 8000);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

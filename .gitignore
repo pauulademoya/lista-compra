@@ -1,3 +1,4 @@
 __pycache__/
 lista.json
 .streamlit/secrets.toml
+.venv/
