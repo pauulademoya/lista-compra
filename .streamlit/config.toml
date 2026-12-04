@@ -1,29 +1,22 @@
-# Tema claro con colores de "A Dictionary of Color Combinations" (Sanzo Wada).
-# Combinación principal n.º 250: Sea Green, Peach Red, Pyrite Yellow, Nile Blue.
-# Los fondos de color (pastillas de los artículos) son tonos claros del libro.
+# Tema claro al estilo iOS: fondo blanco, azul del sistema y tonos suaves.
 [theme]
 base = "light"
 # Tipografía del sistema de Apple (SF Pro); Inter como alternativa parecida.
 font = "-apple-system, BlinkMacSystemFont, Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
 headingFontWeights = [700, 700, 600, 600, 600, 600]
-primaryColor = "#00908A"          # Light Porcelain Green
-linkColor = "#007190"             # Antwarp Blue
-backgroundColor = "#F2F2F7"
-secondaryBackgroundColor = "#FFFFFF"
+primaryColor = "#007AFF"
+linkColor = "#007AFF"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F2F7"
 textColor = "#1C1C1E"
 borderColor = "#E5E5EA"
-redColor = "#F15A30"              # Peach Red
-orangeColor = "#BB7125"           # Raw Sienna
-yellowColor = "#CAB356"           # Pyrite Yellow
-greenColor = "#00B49B"            # Sea Green
-blueColor = "#007190"             # Antwarp Blue
-violetColor = "#6450A1"           # Blue Violet
-redBackgroundColor = "#F9C1CE"    # Hermosa Pink
-orangeBackgroundColor = "#FDD4BD" # Seashell Pink
-yellowBackgroundColor = "#FBE6A0" # Naples Yellow
-greenBackgroundColor = "#B5DECC"  # Turquoise Green
-blueBackgroundColor = "#BCE4E5"   # Nile Blue
-violetBackgroundColor = "#B5B1D8" # Grayish Lavender
+redColor = "#FF3B30"
+orangeColor = "#FF9500"
+yellowColor = "#FFCC00"
+greenColor = "#34C759"
+blueColor = "#007AFF"
+violetColor = "#AF52DE"
+blueBackgroundColor = "#E8F1FF"   # pastilla de cantidad
 baseRadius = "12px"
 buttonRadius = "full"
 showWidgetBorder = false
