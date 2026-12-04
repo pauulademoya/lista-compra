@@ -1,33 +1,25 @@
-# Estilo iOS: fondo gris "agrupado", superficies blancas y azul del sistema.
-# Con [theme.light] y [theme.dark] la app sigue el modo claro/oscuro del móvil.
+# Tema claro fijo, alegre y con colores del sistema de Apple.
 [theme]
-font = "-apple-system, BlinkMacSystemFont, Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
-headingFontWeights = [700, 700, 600, 600, 600, 600]
+base = "light"
+font = "-apple-system, BlinkMacSystemFont, Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap, sans-serif"
+headingFontWeights = [800, 700, 600, 600, 600, 600]
+primaryColor = "#1E9E52"
+linkColor = "#007AFF"
+backgroundColor = "#F2F2F7"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C1C1E"
+borderColor = "#E5E5EA"
+redColor = "#FF3B30"
+orangeColor = "#FF9500"
+yellowColor = "#FFCC00"
+greenColor = "#34C759"
+blueColor = "#007AFF"
+violetColor = "#AF52DE"
 baseRadius = "12px"
 buttonRadius = "full"
 showWidgetBorder = false
 paddingTop = "0.5rem"
 paddingBottom = "3rem"
-
-[theme.light]
-primaryColor = "#007AFF"
-linkColor = "#007AFF"
-backgroundColor = "#F2F2F7"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#000000"
-borderColor = "#C6C6C8"
-redColor = "#FF3B30"
-greenColor = "#34C759"
-
-[theme.dark]
-primaryColor = "#0A84FF"
-linkColor = "#0A84FF"
-backgroundColor = "#000000"
-secondaryBackgroundColor = "#1C1C1E"
-textColor = "#FFFFFF"
-borderColor = "#38383A"
-redColor = "#FF453A"
-greenColor = "#30D158"
 
 [server]
 headless = true
