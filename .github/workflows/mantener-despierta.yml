@@ -5,10 +5,23 @@ on:
     - cron: "0 * * * *"
   workflow_dispatch: {}
 
+# Permiso para que la propia tarea pueda volver a activarse (ver primer paso).
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   visitar:
     runs-on: ubuntu-latest
     steps:
+      # GitHub desactiva las tareas programadas si el repositorio pasa 60 días
+      # sin commits. "Activarla" de nuevo en cada ejecución reinicia esa cuenta
+      # atrás, así que nunca llega a desactivarse.
+      - name: Evitar que GitHub desactive esta tarea por inactividad
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/mantener-despierta.yml/enable"
+
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
